@@ -3,14 +3,26 @@ package Assingment1;
 public class ArrayQueue implements Queue<Object> {
     private Object[] Q;
 
+    private int head;
+    private int tail;
+
     public ArrayQueue(int capacity) {
         // TASK 3.A.a
-        throw new RuntimeException("Not implemented yet!");
+        Q = new Object[capacity];
+        head = 0;
+        tail = 0; // where enquqe will asdd
     }
 
     public void enqueue(Object x) {
         // TASK 3.A.b
-        throw new RuntimeException("Not implemented yet!");
+        if  (((tail + 1) % Q.length ) == head) {
+            throw new RuntimeException("Queue is full");
+        }
+        else{
+            tail = (tail + 1) % Q.length;
+            Q[tail] = x;
+        }
+
     }
 
     public Object dequeue() {
