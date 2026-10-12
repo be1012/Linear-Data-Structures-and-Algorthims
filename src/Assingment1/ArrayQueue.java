@@ -8,7 +8,7 @@ public class ArrayQueue implements Queue<Object> {
 
     public ArrayQueue(int capacity) {
         // TASK 3.A.a
-        Q = new Object[capacity];
+        Q = new Object[capacity + 1];
         head = 0;
         tail = 0; // where enquqe will asdd
     }
