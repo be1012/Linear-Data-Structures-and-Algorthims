@@ -15,14 +15,13 @@ public class ArrayQueue implements Queue<Object> {
 
     public void enqueue(Object x) {
         // TASK 3.A.b
-        if  (((tail + 1) % Q.length ) == head) {
-            throw new RuntimeException("Queue is full");
+        Q[tail] = x;
+        if (tail == Q.length - 1) {
+            tail = 0;
         }
         else{
-            tail = (tail + 1) % Q.length;
-            Q[tail] = x;
+            tail++;
         }
-
     }
 
     public Object dequeue() {
