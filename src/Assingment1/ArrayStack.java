@@ -12,7 +12,7 @@ public class ArrayStack implements Stack<Object> {
     }
 
     public void push(Object x) {
-        // TASK 2.A.b Push()
+        // TASK 2.A.b
 
         if (top == S.length) {
             throw new RuntimeException("Stack Overflow");
@@ -25,7 +25,7 @@ public class ArrayStack implements Stack<Object> {
 
 
     public Object pop() {
-        // TASK 2.A.c Pop()
+        // TASK 2.A.c
         if (top == 0) {
             throw new RuntimeException("Stack Underflow");
         }
@@ -43,7 +43,6 @@ public class ArrayStack implements Stack<Object> {
 
     public boolean empty() {
         // TASK 2.A.e
-        // if stack empty boolean = True else its false;
         if (top == 0){
             return true;
         }
