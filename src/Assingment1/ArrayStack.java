@@ -38,6 +38,9 @@ public class ArrayStack implements Stack<Object> {
 
     public Object peek() {
         // TASK 2.A.d
+        if (top == 0) {
+            throw new RuntimeException("Stack empty");
+        }
         return S[top - 1];
     }
 

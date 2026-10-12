@@ -5,22 +5,35 @@ public class DynamicQueue implements Queue<Object> {
 
     public void enqueue(Object x) {
         // TASK 3.B.a
-        throw new RuntimeException("Not implemented yet!");
+        Q.append(x);
     }
 
     public Object dequeue() {
         // TASK 3.B.b
-        throw new RuntimeException("Not implemented yet!");
+        if (Q.empty()){
+            throw new RuntimeException("Queue empty");
+        }
+        else {
+            Object firstElm = Q.getFirst();
+            Q.deleteFirst();
+            return firstElm;
+        }
+
     }
 
     public Object next() {
         // TASK 3.B.c
-        throw new RuntimeException("Not implemented yet!");
+        if (Q.empty()){
+            throw new RuntimeException("Queue empty");
+        }
+        else {
+            return Q.getFirst();
+        }
     }
 
     public boolean empty() {
         // TASK 3.B.d
-        throw new RuntimeException("Not implemented yet!");
+        return Q.empty();
     }
 
     public static void main(String[] args) {

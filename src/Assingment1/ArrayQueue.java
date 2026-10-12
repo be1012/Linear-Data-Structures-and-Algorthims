@@ -10,18 +10,24 @@ public class ArrayQueue implements Queue<Object> {
         // TASK 3.A.a
         Q = new Object[capacity + 1];
         head = 0;
-        tail = 0; // where enquqe will asdd
+        tail = 0;
     }
 
     public void enqueue(Object x) {
         // TASK 3.A.b
-        Q[tail] = x;
-        if (tail == Q.length - 1) {
-            tail = 0;
+        if ((tail + 1) % Q.length == head) {
+            throw new RuntimeException("Queue is full");
         }
         else{
-            tail++;
+            Q[tail] = x;
+            if (tail == Q.length - 1) {
+                tail = 0;
+            }
+            else{
+                tail++;
+            }
         }
+
     }
 
     public Object dequeue() {
