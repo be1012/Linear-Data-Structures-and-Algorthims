@@ -100,11 +100,7 @@ public class DoubleLinkedList implements List<Object> {
 
     public boolean empty() {
         // TASK 1.H
-        if (head == null && tail == null) {
-            return true;
-        } else {
-            return false;
-        }
+        return head == null && tail == null;
     }
 
     public static void main(String[] args) {

@@ -43,12 +43,7 @@ public class ArrayStack implements Stack<Object> {
 
     public boolean empty() {
         // TASK 2.A.e
-        if (top == 0){
-            return true;
-        }
-        else {
-            return false;
-        }
+        return top == 0;
     }
 
     public static void main(String[] args) {

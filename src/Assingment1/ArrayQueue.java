@@ -26,17 +26,39 @@ public class ArrayQueue implements Queue<Object> {
 
     public Object dequeue() {
         // TASK 3.A.c
-        throw new RuntimeException("Not implemented yet!");
+        if (head == tail) {
+            throw new RuntimeException("No objects in queue");
+        }
+        else{
+            Object headElm = Q[head];
+            Q[head] = null;
+
+            if (head == Q.length - 1) {
+                head = 0;
+            }
+            else{
+                head++;
+            }
+            return headElm;
+        }
+
+
     }
 
     public Object next() {
         // TASK 3.A.d
-        throw new RuntimeException("Not implemented yet!");
+        if (head == tail) {
+            throw new RuntimeException("No objects in queue");
+        }
+        else{
+            return Q[head];
+        }
+
     }
 
     public boolean empty() {
         // TASK 3.A.e
-        throw new RuntimeException("Not implemented yet!");
+        return head == tail;
     }
 
     public static void main(String[] args) {
