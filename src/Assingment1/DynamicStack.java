@@ -1,5 +1,7 @@
 package Assingment1;
 
+import java.util.EmptyStackException;
+
 public class DynamicStack implements Stack<Object> {
     List<Object> S = new DoubleLinkedList();
 
@@ -11,14 +13,24 @@ public class DynamicStack implements Stack<Object> {
 
     public Object pop() {
         // TASK 2.B.b
-         Object top = S.getFirst();
-         S.deleteFirst();
-         return top;
+        if (S.empty()) {
+            throw new RuntimeException("Stack is empty");
+        } else {
+            Object top = S.getFirst();
+            S.deleteFirst();
+            return top;
+        }
+
     }
 
     public Object peek() {
         // TASK 2.B.c
-        return S.getFirst();
+        if (S.empty()){
+            throw new RuntimeException("Empty Stack");
+        }else {
+            return S.getFirst();
+        }
+
     }
 
     public boolean empty() {
