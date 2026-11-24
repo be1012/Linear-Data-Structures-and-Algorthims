@@ -17,12 +17,39 @@ public class Greedy {
     *  */
     public static LinkedList<Activity> activitySelection(LinkedList<Activity> activities) {
         // TASK 1.B.a
-        throw new RuntimeException("Not yet implemented!");
+        LinkedList<Activity> chosenActivity = new LinkedList<>();
+
+        if (activities.isEmpty()) {
+            return chosenActivity;
+        }
+
+        Activity lastAdd = activities.get(0);
+        chosenActivity.add(lastAdd);
+
+        for (int i = 1; i < activities.size(); i++) {
+            Activity currentAct = activities.get(i);
+
+            if (!lastAdd.overlap(currentAct)){
+                chosenActivity.add(currentAct);
+                lastAdd = currentAct;
+            }
+        }
+        return chosenActivity;
+
     }
 
     public static LinkedList<Integer> makeChange(int amount, int[] denominations) {
         // TASK 1.B.b
-        throw new RuntimeException("Not yet implemented!");
+        LinkedList<Integer> change = new LinkedList<>();
+
+        for (int denomination : denominations) {
+            while (amount >= denomination) {
+                change.add(denomination);
+                amount = amount - denomination;
+            }
+        }
+        return change;
+
     }
 
     public static void main(String[] args) {
