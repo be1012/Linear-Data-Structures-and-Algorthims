@@ -4,10 +4,24 @@ public class HeapOfBinaryTries {
     private BinaryTrie[] A;
     private int heapsize;
 
-    private void heapify(int i)
-    {
+    private void heapify(int i) {
         // TASK 3.A.a
-        throw new RuntimeException("Not yet implemented!");
+
+        int smallest = i;
+        int leftChild = 2 * i + 1;
+        int rightChild = 2 * i + 2;
+
+        if (leftChild < heapsize && A[leftChild].compare(A[smallest])) {
+            smallest = leftChild;
+        }
+
+        if (smallest != i) {
+            BinaryTrie tmp = A[i];
+            A[i] = A[smallest];
+            A[smallest] = tmp;
+
+            heapify(smallest);
+        }
     }
 
     public HeapOfBinaryTries(BinaryTrie[] A)
