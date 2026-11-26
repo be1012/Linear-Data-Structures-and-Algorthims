@@ -34,10 +34,8 @@ public class DivideAndConquer {
     }
 
     public static void hanoi(int n, char A, char B, char C)
-    { //Not working :<
-        //A starting rod, B is helper rod and C is finshed rod
-        // Only returning printing
-        // TASK 1.A.c think towers
+    {
+        // TASK 1.A.c
         if (n == 1){
             System.out.println("Disc " + n + " moved from " + A + " => " + C);
 

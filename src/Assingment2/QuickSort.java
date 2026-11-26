@@ -2,16 +2,50 @@ package Assingment2;
 
 public class QuickSort {
 
+    //Got it done but look over
+
     private static int partition(int[] A, int p, int r)
     {
         // TASK 2.B.a
-        throw new RuntimeException("Not yet implemented!");
+        int pivot = A[p];
+
+        int i = p - 1;
+        int j = r + 1;
+
+        while (true) {
+
+            j--;
+            while (A[j] > pivot) {
+                j--;
+            }
+
+            i++;
+            while (A[i] < pivot) {
+                i++;
+            }
+
+            if (i < j) {
+                int temp = A[i];
+                A[i] = A[j];
+                A[j] = temp;
+            }else{
+                return j;
+            }
+
+
+        }
+
     }
 
     private static void quicksort(int[] A, int p, int r)
     {
         // TASK 2.B.b
-        throw new RuntimeException("Not yet implemented!");
+        if (p < r) {
+            int q = partition(A, p, r);
+
+            quicksort(A, p, q );
+            quicksort(A, q + 1, r);
+        };
     }
 
     public static void quicksort(int[] A)

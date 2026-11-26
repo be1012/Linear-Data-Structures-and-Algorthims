@@ -26,7 +26,20 @@ public class Huffman {
 
     private static BinaryTrie findOptimalCode(HeapOfBinaryTries H) {
         // TASK 3.B
-        throw new RuntimeException("Not yet implemented!");
+        if (H.size() == 0) {
+            throw new RuntimeException("Empty");
+        }else {
+            while (H.size() > 1) {
+
+                BinaryTrie left = H.extractMin();
+                BinaryTrie right = H.extractMin();
+
+                BinaryTrie combined = new BinaryTrie(left, right);
+                H.insert(combined);
+
+            }
+            return H.extractMin();
+        }
     }
 
     public void printCodeTable() {
