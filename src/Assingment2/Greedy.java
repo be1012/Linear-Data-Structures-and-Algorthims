@@ -4,17 +4,6 @@ import java.util.LinkedList;
 
 public class Greedy {
 
-    //Schema
-    /*
-    greedy(d) Select from a set of decisons
-    A = 0 instilasing the solution set
-    While D = 0 While decions are left
-        pick x, E D according to some criterion Choose which decison to consider next
-        D= D - {x}  Commit the decions if possible discard it forever otherwise
-        if x is compatiable with A
-        A = A u {x}
-        retunr A
-    *  */
     public static LinkedList<Activity> activitySelection(LinkedList<Activity> activities) {
         // TASK 1.B.a
         LinkedList<Activity> chosenActivity = new LinkedList<>();

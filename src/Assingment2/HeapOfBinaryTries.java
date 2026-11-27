@@ -60,25 +60,19 @@ public class HeapOfBinaryTries {
         if (heapsize >= A.length) {
             throw new RuntimeException("Heap full");
         }
+
+
         heapsize++;
         int i  = heapsize - 1;
-        A[i] = x;
 
-        while (i > 0 ) {
+        while ( i > 0 && x.compare(A[(i - 1)/2])) {
 
-            int parent = (i-1)/2;
-
-            if (!A[i].compare(A[parent])) {
-                break;
-            } else {
-                BinaryTrie tmp = A[i];
-                A[i] = A[parent];
-                A[parent] = tmp;
-            }
-            i = parent;
-
+            A[i] = A[(i - 1)/2];
+            i = (i - 1) / 2;
         }
-    }
+        A[i] = x;
+        }
+
 
     public int size()
     {

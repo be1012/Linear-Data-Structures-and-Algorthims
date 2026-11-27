@@ -2,8 +2,6 @@ package Assingment2;
 
 public class QuickSort {
 
-    //Got it done but look over
-
     private static int partition(int[] A, int p, int r)
     {
         // TASK 2.B.a
