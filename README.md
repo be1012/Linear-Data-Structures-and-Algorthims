@@ -28,16 +28,6 @@ Implementations include:
 - **Heap of Binary Tries** – heap implementation.
 - **Huffman Coding** – frequency-based encoding using binary trees.
 
-## Practical Labs
-
-### Lab 1
-- Hello World – introductory Java program.
-- Simple Array Operations – working with arrays.
-
-### Lab 2
-- Factorial – implementing factorial calculations.
-- Insertion Sort – sorting elements using insertion sort.
-
 ## Technologies and Concepts
 
 - Java
